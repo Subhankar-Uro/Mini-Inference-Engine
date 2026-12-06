@@ -29,6 +29,8 @@ The table uses median end-to-end latency for batch-one FP32 generation. Speedup 
 
 In the profiled small 128/24 case, the cached path used 138 more concatenations than full-prefix recomputation. This identifies one source of overhead. A static preallocated cache would be a separate experiment.
 
+![All sixteen cached versus uncached timings, including two CUDA regressions](evidence/cache-speedup.png)
+
 ## How it works
 
 I implemented grouped-query causal attention, rotary embeddings, RMSNorm, SwiGLU and the two greedy generation paths.
@@ -68,3 +70,9 @@ PYTHONPATH=src python scripts/benchmark_decode_matrix.py --output evidence/local
 ~~~
 
 The recorded local GPU suite passed all 86 tests. The earlier single-workload run is preserved in `evidence/`.
+
+[Prefill/decode sequence, profiling interpretation and next experiment](ARCHITECTURE.md).
+
+## Attribution and usage
+
+Original materials by Soumya Subhankar Ranasingh are provided for portfolio inspection and technical discussion. Existing third-party terms apply to their respective materials. See the [copyright and usage notice](COPYRIGHT.md) for permissions and contact details.
