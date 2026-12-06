@@ -1,0 +1,11 @@
+{
+  "device": "cuda",
+  "parameters": 721792,
+  "prompt_tokens": 128,
+  "generated_tokens": 24,
+  "repeats": 5,
+  "uncached_ms_median": 101.634,
+  "cached_ms_median": 118.85,
+  "speedup": 0.855,
+  "identical_generated_tokens": true
+}

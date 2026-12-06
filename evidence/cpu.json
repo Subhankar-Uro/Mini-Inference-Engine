@@ -1,0 +1,11 @@
+{
+  "device": "cpu",
+  "parameters": 721792,
+  "prompt_tokens": 128,
+  "generated_tokens": 24,
+  "repeats": 5,
+  "uncached_ms_median": 94.054,
+  "cached_ms_median": 27.65,
+  "speedup": 3.402,
+  "identical_generated_tokens": true
+}

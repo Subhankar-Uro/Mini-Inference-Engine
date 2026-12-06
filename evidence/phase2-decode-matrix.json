@@ -1,0 +1,517 @@
+{
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "repeat": 5,
+  "warmups": 2,
+  "torch_cpu_threads": 2,
+  "dtype": "float32",
+  "matrix": [
+    {
+      "device": "cpu",
+      "parameters": 721792,
+      "prompt": 32,
+      "new_tokens": 8,
+      "uncached": {
+        "prefill_ms": 1.082,
+        "decode_ms": 8.001,
+        "total_ms": 9.007,
+        "decode_tokens_per_second": 874.912,
+        "memory": {
+          "metric": "CPU process RSS sampled at 1 ms",
+          "peak_bytes": 1320779776,
+          "delta_bytes": 24576
+        }
+      },
+      "cached": {
+        "prefill_ms": 1.105,
+        "decode_ms": 4.527,
+        "total_ms": 5.635,
+        "decode_tokens_per_second": 1546.387,
+        "memory": {
+          "metric": "CPU process RSS sampled at 1 ms",
+          "peak_bytes": 1320779776,
+          "delta_bytes": 4096
+        }
+      },
+      "speedup_total": 1.598,
+      "token_parity": true
+    },
+    {
+      "device": "cuda",
+      "parameters": 721792,
+      "prompt": 32,
+      "new_tokens": 8,
+      "uncached": {
+        "prefill_ms": 3.351,
+        "decode_ms": 22.835,
+        "total_ms": 25.959,
+        "decode_tokens_per_second": 306.543,
+        "memory": {
+          "metric": "CUDA allocated bytes",
+          "peak_bytes": 36845056,
+          "delta_bytes": 398848
+        }
+      },
+      "cached": {
+        "prefill_ms": 6.481,
+        "decode_ms": 38.537,
+        "total_ms": 45.439,
+        "decode_tokens_per_second": 181.643,
+        "memory": {
+          "metric": "CUDA allocated bytes",
+          "peak_bytes": 36758016,
+          "delta_bytes": 311808
+        }
+      },
+      "speedup_total": 0.571,
+      "token_parity": true
+    },
+    {
+      "device": "cpu",
+      "parameters": 721792,
+      "prompt": 128,
+      "new_tokens": 24,
+      "uncached": {
+        "prefill_ms": 2.344,
+        "decode_ms": 58.752,
+        "total_ms": 61.162,
+        "decode_tokens_per_second": 391.475,
+        "memory": {
+          "metric": "CPU process RSS sampled at 1 ms",
+          "peak_bytes": 1332805632,
+          "delta_bytes": 4096
+        }
+      },
+      "cached": {
+        "prefill_ms": 3.042,
+        "decode_ms": 22.702,
+        "total_ms": 25.744,
+        "decode_tokens_per_second": 1013.14,
+        "memory": {
+          "metric": "CPU process RSS sampled at 1 ms",
+          "peak_bytes": 1332805632,
+          "delta_bytes": 4096
+        }
+      },
+      "speedup_total": 2.376,
+      "token_parity": true
+    },
+    {
+      "device": "cuda",
+      "parameters": 721792,
+      "prompt": 128,
+      "new_tokens": 24,
+      "uncached": {
+        "prefill_ms": 3.29,
+        "decode_ms": 79.71,
+        "total_ms": 82.941,
+        "decode_tokens_per_second": 288.546,
+        "memory": {
+          "metric": "CUDA allocated bytes",
+          "peak_bytes": 38019072,
+          "delta_bytes": 1567232
+        }
+      },
+      "cached": {
+        "prefill_ms": 3.721,
+        "decode_ms": 66.42,
+        "total_ms": 70.603,
+        "decode_tokens_per_second": 346.28,
+        "memory": {
+          "metric": "CUDA allocated bytes",
+          "peak_bytes": 37698048,
+          "delta_bytes": 1246208
+        }
+      },
+      "speedup_total": 1.175,
+      "token_parity": true
+    },
+    {
+      "device": "cpu",
+      "parameters": 721792,
+      "prompt": 256,
+      "new_tokens": 32,
+      "uncached": {
+        "prefill_ms": 4.661,
+        "decode_ms": 138.703,
+        "total_ms": 142.75,
+        "decode_tokens_per_second": 223.499,
+        "memory": {
+          "metric": "CPU process RSS sampled at 1 ms",
+          "peak_bytes": 1587142656,
+          "delta_bytes": 28672
+        }
+      },
+      "cached": {
+        "prefill_ms": 4.192,
+        "decode_ms": 24.518,
+        "total_ms": 28.71,
+        "decode_tokens_per_second": 1264.385,
+        "memory": {
+          "metric": "CPU process RSS sampled at 1 ms",
+          "peak_bytes": 1587142656,
+          "delta_bytes": 4096
+        }
+      },
+      "speedup_total": 4.972,
+      "token_parity": true
+    },
+    {
+      "device": "cuda",
+      "parameters": 721792,
+      "prompt": 256,
+      "new_tokens": 32,
+      "uncached": {
+        "prefill_ms": 3.312,
+        "decode_ms": 103.917,
+        "total_ms": 107.685,
+        "decode_tokens_per_second": 298.314,
+        "memory": {
+          "metric": "CUDA allocated bytes",
+          "peak_bytes": 40724480,
+          "delta_bytes": 4266496
+        }
+      },
+      "cached": {
+        "prefill_ms": 3.246,
+        "decode_ms": 95.239,
+        "total_ms": 98.473,
+        "decode_tokens_per_second": 325.496,
+        "memory": {
+          "metric": "CUDA allocated bytes",
+          "peak_bytes": 39736832,
+          "delta_bytes": 3278848
+        }
+      },
+      "speedup_total": 1.094,
+      "token_parity": true
+    },
+    {
+      "device": "cpu",
+      "parameters": 721792,
+      "prompt": 512,
+      "new_tokens": 48,
+      "uncached": {
+        "prefill_ms": 9.724,
+        "decode_ms": 505.354,
+        "total_ms": 516.453,
+        "decode_tokens_per_second": 93.004,
+        "memory": {
+          "metric": "CPU process RSS sampled at 1 ms",
+          "peak_bytes": 1587216384,
+          "delta_bytes": 8192
+        }
+      },
+      "cached": {
+        "prefill_ms": 9.81,
+        "decode_ms": 37.589,
+        "total_ms": 47.672,
+        "decode_tokens_per_second": 1250.359,
+        "memory": {
+          "metric": "CPU process RSS sampled at 1 ms",
+          "peak_bytes": 1587216384,
+          "delta_bytes": 4096
+        }
+      },
+      "speedup_total": 10.833,
+      "token_parity": true
+    },
+    {
+      "device": "cuda",
+      "parameters": 721792,
+      "prompt": 512,
+      "new_tokens": 48,
+      "uncached": {
+        "prefill_ms": 3.263,
+        "decode_ms": 167.558,
+        "total_ms": 171.085,
+        "decode_tokens_per_second": 280.5,
+        "memory": {
+          "metric": "CUDA allocated bytes",
+          "peak_bytes": 50757632,
+          "delta_bytes": 14287360
+        }
+      },
+      "cached": {
+        "prefill_ms": 3.313,
+        "decode_ms": 132.483,
+        "total_ms": 135.796,
+        "decode_tokens_per_second": 354.762,
+        "memory": {
+          "metric": "CUDA allocated bytes",
+          "peak_bytes": 47353344,
+          "delta_bytes": 10883072
+        }
+      },
+      "speedup_total": 1.26,
+      "token_parity": true
+    },
+    {
+      "device": "cpu",
+      "parameters": 3410176,
+      "prompt": 32,
+      "new_tokens": 8,
+      "uncached": {
+        "prefill_ms": 3.99,
+        "decode_ms": 27.925,
+        "total_ms": 31.487,
+        "decode_tokens_per_second": 250.673,
+        "memory": {
+          "metric": "CPU process RSS sampled at 1 ms",
+          "peak_bytes": 1587281920,
+          "delta_bytes": 4096
+        }
+      },
+      "cached": {
+        "prefill_ms": 3.444,
+        "decode_ms": 16.17,
+        "total_ms": 19.531,
+        "decode_tokens_per_second": 432.896,
+        "memory": {
+          "metric": "CPU process RSS sampled at 1 ms",
+          "peak_bytes": 1587281920,
+          "delta_bytes": 4096
+        }
+      },
+      "speedup_total": 1.612,
+      "token_parity": true
+    },
+    {
+      "device": "cuda",
+      "parameters": 3410176,
+      "prompt": 32,
+      "new_tokens": 8,
+      "uncached": {
+        "prefill_ms": 5.297,
+        "decode_ms": 35.48,
+        "total_ms": 41.682,
+        "decode_tokens_per_second": 197.292,
+        "memory": {
+          "metric": "CUDA allocated bytes",
+          "peak_bytes": 47918592,
+          "delta_bytes": 718336
+        }
+      },
+      "cached": {
+        "prefill_ms": 5.417,
+        "decode_ms": 31.028,
+        "total_ms": 36.695,
+        "decode_tokens_per_second": 225.599,
+        "memory": {
+          "metric": "CUDA allocated bytes",
+          "peak_bytes": 47856128,
+          "delta_bytes": 655872
+        }
+      },
+      "speedup_total": 1.136,
+      "token_parity": true
+    },
+    {
+      "device": "cpu",
+      "parameters": 3410176,
+      "prompt": 128,
+      "new_tokens": 24,
+      "uncached": {
+        "prefill_ms": 7.425,
+        "decode_ms": 188.808,
+        "total_ms": 197.108,
+        "decode_tokens_per_second": 121.817,
+        "memory": {
+          "metric": "CPU process RSS sampled at 1 ms",
+          "peak_bytes": 1587286016,
+          "delta_bytes": 4096
+        }
+      },
+      "cached": {
+        "prefill_ms": 6.865,
+        "decode_ms": 36.034,
+        "total_ms": 42.899,
+        "decode_tokens_per_second": 638.281,
+        "memory": {
+          "metric": "CPU process RSS sampled at 1 ms",
+          "peak_bytes": 1587286016,
+          "delta_bytes": 4096
+        }
+      },
+      "speedup_total": 4.595,
+      "token_parity": true
+    },
+    {
+      "device": "cuda",
+      "parameters": 3410176,
+      "prompt": 128,
+      "new_tokens": 24,
+      "uncached": {
+        "prefill_ms": 4.581,
+        "decode_ms": 109.147,
+        "total_ms": 113.609,
+        "decode_tokens_per_second": 210.725,
+        "memory": {
+          "metric": "CUDA allocated bytes",
+          "peak_bytes": 49990656,
+          "delta_bytes": 2784768
+        }
+      },
+      "cached": {
+        "prefill_ms": 7.575,
+        "decode_ms": 143.073,
+        "total_ms": 148.35,
+        "decode_tokens_per_second": 160.757,
+        "memory": {
+          "metric": "CUDA allocated bytes",
+          "peak_bytes": 49828352,
+          "delta_bytes": 2622464
+        }
+      },
+      "speedup_total": 0.766,
+      "token_parity": true
+    },
+    {
+      "device": "cpu",
+      "parameters": 3410176,
+      "prompt": 256,
+      "new_tokens": 32,
+      "uncached": {
+        "prefill_ms": 12.367,
+        "decode_ms": 425.436,
+        "total_ms": 437.384,
+        "decode_tokens_per_second": 72.866,
+        "memory": {
+          "metric": "CPU process RSS sampled at 1 ms",
+          "peak_bytes": 1587298304,
+          "delta_bytes": 4096
+        }
+      },
+      "cached": {
+        "prefill_ms": 14.143,
+        "decode_ms": 63.534,
+        "total_ms": 76.663,
+        "decode_tokens_per_second": 487.928,
+        "memory": {
+          "metric": "CPU process RSS sampled at 1 ms",
+          "peak_bytes": 1587298304,
+          "delta_bytes": 4096
+        }
+      },
+      "speedup_total": 5.705,
+      "token_parity": true
+    },
+    {
+      "device": "cuda",
+      "parameters": 3410176,
+      "prompt": 256,
+      "new_tokens": 32,
+      "uncached": {
+        "prefill_ms": 4.392,
+        "decode_ms": 135.62,
+        "total_ms": 139.929,
+        "decode_tokens_per_second": 228.579,
+        "memory": {
+          "metric": "CUDA allocated bytes",
+          "peak_bytes": 52505600,
+          "delta_bytes": 5293568
+        }
+      },
+      "cached": {
+        "prefill_ms": 4.616,
+        "decode_ms": 113.484,
+        "total_ms": 118.042,
+        "decode_tokens_per_second": 273.165,
+        "memory": {
+          "metric": "CUDA allocated bytes",
+          "peak_bytes": 52456960,
+          "delta_bytes": 5244928
+        }
+      },
+      "speedup_total": 1.185,
+      "token_parity": true
+    },
+    {
+      "device": "cpu",
+      "parameters": 3410176,
+      "prompt": 512,
+      "new_tokens": 48,
+      "uncached": {
+        "prefill_ms": 29.652,
+        "decode_ms": 1506.624,
+        "total_ms": 1533.598,
+        "decode_tokens_per_second": 31.196,
+        "memory": {
+          "metric": "CPU process RSS sampled at 1 ms",
+          "peak_bytes": 1587384320,
+          "delta_bytes": 20480
+        }
+      },
+      "cached": {
+        "prefill_ms": 30.551,
+        "decode_ms": 109.005,
+        "total_ms": 139.556,
+        "decode_tokens_per_second": 431.174,
+        "memory": {
+          "metric": "CPU process RSS sampled at 1 ms",
+          "peak_bytes": 1587384320,
+          "delta_bytes": 4096
+        }
+      },
+      "speedup_total": 10.989,
+      "token_parity": true
+    },
+    {
+      "device": "cuda",
+      "parameters": 3410176,
+      "prompt": 512,
+      "new_tokens": 48,
+      "uncached": {
+        "prefill_ms": 4.987,
+        "decode_ms": 239.025,
+        "total_ms": 243.418,
+        "decode_tokens_per_second": 196.632,
+        "memory": {
+          "metric": "CUDA allocated bytes",
+          "peak_bytes": 63371776,
+          "delta_bytes": 16147456
+        }
+      },
+      "cached": {
+        "prefill_ms": 4.694,
+        "decode_ms": 204.099,
+        "total_ms": 209.08,
+        "decode_tokens_per_second": 230.28,
+        "memory": {
+          "metric": "CUDA allocated bytes",
+          "peak_bytes": 60859904,
+          "delta_bytes": 13635584
+        }
+      },
+      "speedup_total": 1.164,
+      "token_parity": true
+    }
+  ],
+  "profile_operator_counts_for_128_24": {
+    "cpu": {
+      "uncached": {
+        "aten::cat": 240,
+        "aten::bmm": 144,
+        "aten::linear": 528
+      },
+      "cached": {
+        "aten::cat": 378,
+        "aten::bmm": 144,
+        "aten::linear": 528
+      }
+    },
+    "cuda": {
+      "uncached": {
+        "aten::cat": 240,
+        "aten::bmm": 144,
+        "aten::linear": 528
+      },
+      "cached": {
+        "aten::cat": 378,
+        "aten::bmm": 144,
+        "aten::linear": 528
+      }
+    }
+  }
+}
