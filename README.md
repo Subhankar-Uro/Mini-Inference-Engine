@@ -2,6 +2,16 @@
 
 A PyTorch decoder that reuses attention keys and values during greedy generation. I implemented the decoder, dynamic KV cache and matched benchmark.
 
+## When does KV reuse pay for itself?
+
+Autoregressive generation repeatedly needs earlier attention context. I built matched full-prefix and dynamic-cache paths to measure when saved computation outweighs extra memory traffic and allocation. This is an inspectable inference experiment with a small two-model benchmark.
+
+| Explore | What to inspect |
+| --- | --- |
+| [Runtime and cache](RUNTIME.md) | Prefill versus decode, separate sequence diagrams and actual KV shapes and memory scaling |
+| [Performance evidence](PERFORMANCE.md) | Latency, decode throughput, CUDA allocated memory, profiling boundaries and a staged runtime roadmap |
+| [Reproduction](#verify-on-cpu) | Hash-pinned CPU checks, with a separate CUDA benchmark procedure |
+
 ## Latest benchmark and numerical parity
 
 Cached and uncached decoding produced identical token IDs in all 16 cases. A separate CPU/CUDA logits comparison passed its stated tolerance. The cache improved all eight CPU workloads and six of eight CUDA workloads on the RTX 5050 Laptop GPU. The highlighted GPU regressions were **0.571×** for 721,792 parameters at 32/8 tokens and **0.766×** for 3,410,176 parameters at 128/24 tokens.
@@ -36,7 +46,7 @@ In the profiled small 128/24 case, the cached path used 138 more concatenations 
 I implemented grouped-query causal attention, rotary embeddings, RMSNorm, SwiGLU and the two greedy generation paths.
 
 ```mermaid
-flowchart LR
+flowchart TD
   A[Prompt token IDs] --> B[Decoder layers]
   B --> C[Logits and greedy selection]
   C --> D[Append token]
