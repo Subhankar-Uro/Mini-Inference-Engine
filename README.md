@@ -1,8 +1,37 @@
 # Mini-Inference Engine
 
-A PyTorch decoder that implements KV-cached greedy generation and tests it against full-prefix recomputation.
+A PyTorch decoder that reuses attention keys and values during greedy generation. I implemented the decoder, dynamic KV cache and matched benchmark.
 
-I implemented causal attention, grouped-query attention, rotary position embeddings, RMSNorm, SwiGLU and the KV cache. The inference experiment checks exact token parity and times both generation paths on the same synthetic input. It uses a small randomly initialized model so the example needs no model or dataset download.
+## Latest benchmark and numerical parity
+
+Cached and uncached decoding produced identical token IDs in all 16 cases. A separate CPU/CUDA logits comparison passed its stated tolerance. The cache improved all eight CPU workloads and six of eight CUDA workloads on the RTX 5050 Laptop GPU. The highlighted GPU regressions were **0.571×** for 721,792 parameters at 32/8 tokens and **0.766×** for 3,410,176 parameters at 128/24 tokens.
+
+| Device | Parameters | Prompt / generated tokens | Uncached ms | Cached ms | Speedup |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| CPU | 721,792 | 32 / 8 | 9.007 | 5.635 | 1.598× |
+| CUDA | 721,792 | 32 / 8 | 25.959 | 45.439 | **0.571×** |
+| CPU | 721,792 | 128 / 24 | 61.162 | 25.744 | 2.376× |
+| CUDA | 721,792 | 128 / 24 | 82.941 | 70.603 | 1.175× |
+| CPU | 721,792 | 256 / 32 | 142.750 | 28.710 | 4.972× |
+| CUDA | 721,792 | 256 / 32 | 107.685 | 98.473 | 1.094× |
+| CPU | 721,792 | 512 / 48 | 516.453 | 47.672 | 10.833× |
+| CUDA | 721,792 | 512 / 48 | 171.085 | 135.796 | 1.260× |
+| CPU | 3,410,176 | 32 / 8 | 31.487 | 19.531 | 1.612× |
+| CUDA | 3,410,176 | 32 / 8 | 41.682 | 36.695 | 1.136× |
+| CPU | 3,410,176 | 128 / 24 | 197.108 | 42.899 | 4.595× |
+| CUDA | 3,410,176 | 128 / 24 | 113.609 | 148.350 | **0.766×** |
+| CPU | 3,410,176 | 256 / 32 | 437.384 | 76.663 | 5.705× |
+| CUDA | 3,410,176 | 256 / 32 | 139.929 | 118.042 | 1.185× |
+| CPU | 3,410,176 | 512 / 48 | 1533.598 | 139.556 | 10.989× |
+| CUDA | 3,410,176 | 512 / 48 | 243.418 | 209.080 | 1.164× |
+
+The table uses median end-to-end latency for batch-one FP32 generation. Speedup is uncached latency divided by cached latency. The [complete benchmark data](evidence/phase2-decode-matrix.json) includes prefill and decode timing, tokens/s, memory measurements and token parity. Five trials follow two warmups. CUDA synchronizes at the stage boundaries. Prefill includes the first generated token. CPU memory is sampled RSS and CUDA memory is PyTorch-allocated memory.
+
+In the profiled small 128/24 case, the cached path used 138 more concatenations than full-prefix recomputation. This identifies one source of overhead. A static preallocated cache would be a separate experiment.
+
+## How it works
+
+I implemented grouped-query causal attention, rotary embeddings, RMSNorm, SwiGLU and the two greedy generation paths.
 
 ```mermaid
 flowchart LR
@@ -15,49 +44,27 @@ flowchart LR
   F --> B
 ```
 
-## Reproduce locally
+## Verify on CPU
 
-Validation used WSL Ubuntu, Python 3.11.15, PyTorch 2.14.1+cu130 and setuptools 84.2.1. The CUDA build loaded native sm_120 kernels on an RTX 5050 Laptop GPU with driver 596.13. CPU execution uses the same wheel. The Linux x86-64 lock records the project dependencies. Reproduce the audited shared test environment with:
+Use Python 3.11.15 on Linux x86-64. The same hash-pinned requirements file is used by the GitHub Actions CPU job. CUDA-specific tests skip on this runner.
+
+~~~bash
+python3.11 -m venv .venv-cpu
+source .venv-cpu/bin/activate
+python -m pip install --require-hashes --only-binary=:all: -r requirements-ci.txt
+python -m pytest -q
+~~~
+
+## Reproduce the local CUDA qualification
+
+The measured environment used Ubuntu under WSL, Python 3.11.15, PyTorch 2.14.1+cu130, native sm_120, and driver 596.13. This is a separate environment from the hosted CPU check. The test model is randomly initialized and needs no model or dataset download.
 
 ~~~bash
 uv venv --python 3.11 .venv
 uv pip sync --python .venv/bin/python requirements-tested-cu130.txt
 source .venv/bin/activate
-~~~
-
-
-From the source root in a configured environment:
-
-```bash
-PYTHONPATH=src python -m pytest
-PYTHONPATH=src python scripts/benchmark_decode.py --device cpu
-PYTHONPATH=src python scripts/benchmark_decode.py --device cuda
-```
-
-The benchmark uses seed 42, FP32, 721,792 parameters, one 128-token prompt and 24 new tokens. It warms each variant once and reports the median of five full greedy decode runs, with CUDA synchronization around each measured run. It fails if the generated IDs differ.
-
-| Device | Uncached | KV cache | Uncached / cached |
-| --- | ---: | ---: | ---: |
-| CPU, two PyTorch threads | 94.054 ms | 27.650 ms | 3.402× |
-| RTX 5050 Laptop GPU | 101.634 ms | 118.850 ms | 0.855× |
-
-The cache helped in the measured CPU case. This implementation and workload were slower with caching on CUDA. The measurement includes Python generation and cache management and does not establish long-context or production throughput.
-
-- `src/mini_infer/model/` contains the decoder layers and cache.
-- `src/mini_infer/generation.py` contains greedy decoding paths.
-- `tests/unit/` covers component behavior and generation.
-- `scripts/benchmark_decode.py` and `evidence/` contain the runnable benchmark and measured results.
-
-This repository’s scope is inference and numerical parity. OMEGA-R0 is a separate training and checkpoint experiment.
-
-## Qualified runtime benchmark
-
-~~~bash
+python -m pytest -q
 PYTHONPATH=src python scripts/benchmark_decode_matrix.py --output evidence/local-decode-matrix.json
 ~~~
 
-The new matrix measures FP32 batch-one generation at 32/8, 128/24, 256/32 and 512/48 prompt/generated tokens for 721,792 and 3,410,176 parameters. Five trials follow two warm-ups. CUDA synchronizes at prefill and decode boundaries. Prefill includes the first generated token. Decode throughput covers subsequent tokens. CUDA peak memory is PyTorch-allocated memory, and CPU peak memory is sampled process RSS. See [the measured matrix](evidence/phase2-decode-matrix.json) for both peak and incremental memory, latencies and tokens per second.
-
-All 86 tests passed on the qualified build. Cached and uncached generated IDs matched across all 16 device/workload runs. CPU speedup ranged from 1.598× to 10.989×. CUDA ranged from 0.571× to 1.260×, with six measured improvements and two regressions. The earlier single-workload result above is historical evidence from the previous runtime.
-
-In the profiled small 128/24 case, the cached path issued 378 concatenation operations versus 240 for full-prefix recomputation. The 138 additional operations match two cache tensors in each of three layers over 23 decode iterations. This identifies append overhead. Measuring its effect on total time independently would require a controlled preallocated-cache comparison.
+The recorded local GPU suite passed all 86 tests. The earlier single-workload run is preserved in `evidence/`.
